@@ -1,0 +1,166 @@
+{
+  "name": "Data baru ke gSheet",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -176,
+        -16
+      ],
+      "id": "9fbc39e2-405e-4447-a3e8-1dd7e02f173b",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3a8cd1ba-499a-44e0-b13d-8c490de7d95a",
+              "name": "pesan",
+              "value": "data dari n8n",
+              "type": "string"
+            },
+            {
+              "id": "3c6c210c-f948-41da-b051-787d49746f6d",
+              "name": "pengirim",
+              "value": "ardi",
+              "type": "string"
+            },
+            {
+              "id": "e60aed16-6888-46ee-85f8-bfcf6cd673d9",
+              "name": "waktu",
+              "value": "={{ new Date().toLocaleString ('id-ID', { timeZone: 'Asia/Jakarta'}) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        48,
+        -80
+      ],
+      "id": "9cdb6f3b-1aa2-4896-9aa3-3c89aefc317e",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/11VtXGj7rWEgpFjSoM_XWIiL-srmedN_eie3yV2nzsLg/edit?usp=sharing",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11VtXGj7rWEgpFjSoM_XWIiL-srmedN_eie3yV2nzsLg/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Pesan Otomatis": "={{ $json.pesan }}",
+            "Pengirim": "={{ $json.pengirim }}",
+            "Waktu Eksekusi": "={{ $json.waktu }}"
+          },
+          "matchingColumns": [
+            "Pesan Otomatis"
+          ],
+          "schema": [
+            {
+              "id": "Pesan Otomatis",
+              "displayName": "Pesan Otomatis",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Pengirim",
+              "displayName": "Pengirim",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Waktu Eksekusi",
+              "displayName": "Waktu Eksekusi",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        272,
+        -16
+      ],
+      "id": "a85f3607-3260-4c30-923b-faf6011cd5c4",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "EXKdc8qIJK44RLhk",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "83dbd29f-5d5f-4ae6-b548-ab507704d9de",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d1bf9280cf3bf4bfd5db2f9b3636f7d397dffe813b2d932e02123b5c74ebf3e9"
+  },
+  "nodeGroups": [],
+  "id": "QhI0dkEfEqx1mpXb",
+  "tags": []
+}
